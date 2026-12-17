@@ -3,15 +3,26 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Статистика лендинга · Furniture Planner</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
 <style>
-.wrap{max-width:980px}main{padding:7vh 0}h1{font-size:clamp(34px,5vw,56px)}table{border-collapse:collapse;width:100%;margin-block:36px 22px;font-size:17px;font-variant-numeric:tabular-nums}th,td{text-align:right;border-bottom:1px solid var(--line);padding:17px 12px}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:var(--sub)}tr:last-child:nth-child(6){background:var(--lime);font-weight:bold}#stamp,main p{font-size:16px;margin-block:16px}button:disabled{opacity:.55}main a{text-decoration:underline}details{margin-top:24px}li{margin:14px 0;overflow-wrap:anywhere}@media(max-width:640px){.wrap{width:93%}table{font-size:14px}td,th{padding:12px 4px}td:first-child{max-width:112px}th{font-size:13px}header .brand{font-size:16px}header .small{padding:10px 12px}}
-</style><script src="main.js" defer></script></head>
-<body><header class="wrap"><a class="brand" href="./?preview=1"><img src="mark.svg" alt="" width="34">Furniture Planner</a><button class="small" id="refresh">Обновить</button></header>
+.wrap{max-width:1020px}main{padding:7vh 0}h1{font-size:clamp(34px,5vw,56px);max-width:820px;margin:0 0 34px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+article{border-radius:20px;padding:24px 20px;background:#e8ede7;display:flex;flex-direction:column;justify-content:space-between;gap:26px}
+article:last-child{background:var(--lime)}article span{font-size:16px;line-height:1.35}article b{font-size:clamp(31px,4vw,47px);letter-spacing:-.05em;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+#stamp,main p{font-size:16px;margin-block:16px;max-width:800px}#stamp{font-size:14px;min-height:1.6em}
+button:disabled{opacity:.55}.share{border-block:1px solid var(--line);margin:38px 0 26px;padding:30px 0;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.share h2{font-size:24px;letter-spacing:-.03em;margin-bottom:12px}.share a{font-size:18px;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+#copy{font-size:16px;padding:15px 25px}.brand{cursor:default}
+@media(max-width:760px){.metrics{grid-template-columns:1fr 1fr}.share a{font-size:16px}article{padding:18px;gap:16px}main{padding-top:36px}header .brand{font-size:16px}header .small{padding:10px 12px}.share{margin:26px 0 22px;padding:22px 0}.share h2{font-size:22px}article span{font-size:15px}}
+</style><script src="main.js?v=2" defer></script></head>
+<body><header class="wrap"><span class="brand"><img src="mark.svg" alt="" width="34">Furniture Planner</span><button class="small" id="refresh">Обновить</button></header>
 <main class="wrap"><h1>Сколько посетителей нажали «Попробовать»</h1>
-<p>Конверсия — доля посетителей, которые нажали хотя бы одну кнопку «Попробовать».</p>
-<table><thead><tr><th>Источник</th><th>Посетили</th><th>Нажали</th><th>Конверсия</th></tr></thead><tbody></tbody></table>
-<p id="stamp" role="status"></p>
-<p>Считаем первое посещение и первый клик в браузере за всё время теста. Засчитываем источник первого посещения. Разные устройства, очистка хранилища и блокировка запросов влияют на точность. Счётчики Abacus публичные, данные ориентировочные.</p>
-<details open><summary>Ссылки для размещений</summary><ul>
-<li><a href="./?utm_source=tg">Чаты жильцов</a></li><li><a href="./?utm_source=vk">Сообщества ремонта</a></li><li><a href="./?utm_source=blog">Авторы</a></li>
-</ul><p>Скопируйте нужную ссылку. Для своей проверки открывайте <a href="./?preview=1">просмотр без учёта кликов и посещений</a>.</p></details>
+<section class="metrics" aria-label="Результаты за всё время">
+<article><span>Посетители</span><b id="visitors">—</b></article>
+<article><span>Нажали хотя бы раз</span><b id="clicked">—</b></article>
+<article><span>Всего нажатий</span><b id="clicks">—</b></article>
+<article><span>Конверсия</span><b id="conversion">—</b></article>
+</section>
+<p id="stamp" role="status">Получаем данные…</p>
+<section class="share"><div><h2>Ссылка для размещения</h2><a id="url" href="https://deforc.github.io/furniture-planner/">https://deforc.github.io/furniture-planner/</a></div><button class="primary" id="copy">Скопировать</button></section>
+<p>Конверсия показывает, какая доля посетителей нажала «Попробовать» хотя бы один раз. Повторные клики увеличивают только общее число нажатий.</p>
+<p>За одного посетителя принимаем один браузер за всё время теста. Разные устройства, очистка хранилища и блокировка запросов влияют на точность. Счётчики Abacus публичные.</p>
 </main></body></html>
