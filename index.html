@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Furniture Planner — расстановка мебели по фото комнаты</title>
+  <meta name="description" content="Посмотрите, как может выглядеть ваша комната с новой мебелью. Сравните варианты расстановки и уточните пожелания в чате.">
+  <meta name="theme-color" content="#f6f7f3">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:title" content="Как расставить мебель в вашей комнате?">
+  <meta property="og:description" content="Furniture Planner предлагает варианты расстановки по фото или плану. Посмотрите, как это работает.">
+  <meta property="og:image" content="https://deforc.github.io/furniture-planner/assets/furniture.png">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body id="top">
+<header class="wrap">
+  <a class="brand" href="#top"><img src="mark.svg" width="38" height="38" alt="">Furniture Planner</a>
+  <nav aria-label="Меню"><a href="#how">Как это работает</a><a href="#example">Пример</a><a href="#faq">Вопросы</a></nav>
+  <button class="small" data-try>Попробовать</button>
+</header>
+<main>
+  <section class="hero wrap">
+    <div class="copy">
+      <p class="label"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M9 3Q9 12 0 13Q9 14 9 23Q10 14 19 13Q10 12 9 3M19 0Q19 5 14 5Q19 5 19 10Q19 5 24 5Q19 5 19 0"/></svg>ИИ-помощник по расстановке мебели</p>
+      <h1>Примерьте<br>мебель <span>в своей</span><br><span>комнате</span></h1>
+      <p class="lead">Покажите фото или план комнаты и расскажите, что хотите изменить. ИИ предложит расстановку с учётом мебели, которую вы хотите оставить.</p>
+      <button class="primary" data-try>Попробовать <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    </div>
+    <div class="visual"><img src="assets/furniture.png" alt="Вариант расстановки с графитовым диваном, дубовым столиком и салатовым креслом" width="1254" height="1254" fetchpriority="high">
+      <div class="tag keep">Оставить диван</div><div class="tag move">Добавить кресло</div>
+    </div>
+  </section>
+  <section class="steps" id="how">
+    <div class="wrap">
+      <h2>Как это работает</h2>
+      <div class="row">
+        <article><svg viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4"/><circle cx="21" cy="12" r="3"/><path d="m3 22 8-8 12 13m-4-4 5-5 5 5"/></svg><h3>Покажите комнату</h3><p>Подойдёт фотография от входа или план с размерами. Укажите, где окна и двери.</p></article>
+        <article><svg viewBox="0 0 32 32"><path d="M9 5h14a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H13l-8 5 1-6a6 6 0 0 1-3-5v-8a6 6 0 0 1 6-6Z"/><path d="M10 13h12M10 18h8"/></svg><h3>Опишите задачу</h3><p>«Хочу работать у окна. Диван остаётся, а вместо комода нужен книжный шкаф».</p></article>
+        <article><svg viewBox="0 0 32 32"><rect x="3" y="4" width="26" height="24" rx="3"/><path d="M16 4v24M3 16h8M21 12h8M21 20h8"/></svg><h3>Сравните варианты</h3><p>Посмотрите на расстановку и попросите ИИ внести правки. Перед покупкой сверьте размеры и проходы.</p></article>
+      </div>
+    </div>
+  </section>
+  <section id="example" class="wrap demo">
+    <div class="drawing">
+      <svg viewBox="0 0 490 370" role="img" aria-labelledby="plan-title">
+        <title id="plan-title">План гостиной с окном сверху и входом справа внизу</title>
+        <defs>
+          <pattern id="wood" width="56" height="18" patternUnits="userSpaceOnUse"><path d="M0 0h56M0 9h56M12 0v9m28 0v9" stroke="#dac7a9" stroke-width=".7" fill="none"/></pattern>
+          <pattern id="fabric" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="#c6bc9d" stroke-width=".5"/></pattern>
+          <filter id="shade" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="2" dy="4" stdDeviation="3" flood-opacity=".16"/></filter>
+        </defs>
+        <rect x="36" y="32" width="418" height="299" fill="#efe4d1"/><rect x="36" y="32" width="418" height="299" fill="url(#wood)"/>
+        <g fill="none" stroke="#1b3435" stroke-width="10"><path d="M369 331H36V32h116m186 0h116v299h-17"/></g>
+        <path d="M152 32h186" stroke="#fff" stroke-width="10"/><path d="M152 28h186M152 36h186m-93 0v-8" stroke="#579da4" fill="none" stroke-width="2"/>
+        <path d="M369 331a68 68 0 0 1 68-68v68" fill="none" stroke="#75847b" stroke-width="1.5"/>
+        <text x="245" y="19" text-anchor="middle">Окно</text><text x="403" y="354" text-anchor="middle">Вход</text>
+        <rect x="100" y="100" width="186" height="179" fill="#f3f1e4" rx="4"/><rect x="100" y="100" width="186" height="179" fill="url(#fabric)"/>
+        <g filter="url(#shade)"><rect x="46" y="92" width="83" height="197" fill="#273639" rx="10"/><rect x="60" y="104" width="66" height="85" rx="7" fill="#526162"/><rect x="60" y="191" width="66" height="85" rx="7" fill="#526162"/><rect x="49" y="96" width="15" height="189" rx="6" fill="#3c484b"/>
+          <rect x="63" y="115" width="31" height="31" rx="7" transform="rotate(-14 78 130)" fill="#c6d587"/><rect x="63" y="234" width="30" height="30" rx="7" transform="rotate(18 78 249)" fill="#e1d7bc"/>
+          <rect x="174" y="146" width="50" height="90" rx="25" fill="#cea778"/><circle cx="197" cy="176" r="10" fill="#fffdf3"/><path d="M186 199h22v15h-22z" fill="#f5efdf"/>
+          <g id="desk"><rect x="0" y="0" width="123" height="49" fill="#cba174" rx="4"/><rect x="44" y="8" width="37" height="25" fill="#e1e2dd" rx="3"/><path d="M44 9h37" stroke="#263b40" stroke-width="4"/><circle cx="109" cy="17" r="7" fill="#faf6e8"/><rect x="43" y="53" width="39" height="34" rx="9" fill="#a2bc47"/><rect x="42" y="79" width="41" height="9" rx="4" fill="#839f2b"/></g>
+          <g transform="translate(76 61)"><circle r="18" fill="#efe8da"/><g fill="#608058"><ellipse rx="23" ry="7" transform="rotate(30)"/><ellipse rx="22" ry="8" transform="rotate(100)"/><ellipse rx="19" ry="8" transform="rotate(160)"/></g></g>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <p class="label">Пример расстановки</p>
+      <h2>Диван остаётся.<br>А куда поставить стол?</h2>
+      <p>Посмотрите, как меняется гостиная, если переставить рабочее место.</p>
+      <div class="switch" role="group" aria-label="Расположение стола"><button data-layout="window" aria-pressed="true">У окна</button><button data-layout="wall" aria-pressed="false">У стены</button></div>
+      <p id="verdict" aria-live="polite">На стол падает дневной свет. Проверьте, удобно ли открывать окно над монитором.</p>
+    </div>
+  </section>
+  <section id="faq" class="wrap faq">
+    <h2>Частые вопросы</h2>
+    <div>
+      <details><summary>Можно оставить свою мебель?</summary><p>Да. Укажите в запросе, какие предметы важно сохранить и можно ли их перемещать.</p></details>
+      <details><summary>Нужен ли точный план комнаты?</summary><p>Чтобы представить варианты, хватит фото. Для выбора конкретного стола или шкафа измерьте свободное место и сверьтесь с габаритами товара. Визуализация может искажать масштаб.</p></details>
+      <details><summary>Можно попросить другой вариант?</summary><p>Да, опишите изменение обычными словами. Например, попросите сохранить диван, перенести рабочий стол к стене и освободить место у окна.</p></details>
+    </div>
+  </section>
+  <section class="wrap last"><h2>Что изменим в вашей комнате?</h2><button class="primary" data-try>Попробовать</button></section>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><img src="mark.svg" alt="" width="31" height="31">Furniture Planner</a><button type="button" id="privacy">О статистике сайта</button></footer>
+<dialog id="soon" aria-labelledby="soon-title"><button class="close" aria-label="Закрыть">×</button><img src="assets/apartment.png" alt="" width="1536" height="1024" loading="lazy"><h2 id="soon-title">Готовим запуск</h2><p>Спасибо за интерес! Загрузка фото станет доступна после запуска. Уже сейчас можно сравнить два варианта расстановки в гостиной.</p><a class="primary" href="#example">Посмотреть пример</a></dialog>
+<dialog id="notice" aria-labelledby="privacy-title"><button class="close" aria-label="Закрыть">×</button><h2 id="privacy-title">О статистике</h2><p id="privacy-copy"></p><button class="primary" id="opt">Отключить статистику</button></dialog>
+</body></html>
