@@ -17,7 +17,10 @@ button:disabled{opacity:.55}.share{border-block:1px solid var(--line);margin:38p
 .archive{margin:38px 0 20px}.archive h2{font-size:28px;margin-bottom:20px}
 .archive article:last-child{background:#e8ede7}
 @media(max-width:760px){.new{grid-template-columns:1fr 1fr}}
-</style><script src="main.js?v=3" defer></script></head>
+.demo #stamp{font-size:16px;font-weight:600;color:var(--ink)}
+.demo .archive,.demo .archive+p,.demo #refresh,.demo #stamp+p+p{display:none}
+@media print{.demo .share{display:none}}
+</style><script src="main.js?v=4" defer></script></head>
 <body><header class="wrap"><span class="brand"><img src="mark.svg" alt="" width="34">Furniture Planner</span><button class="small" id="refresh">Обновить</button></header>
 <main class="wrap"><h1>Интерес к раннему доступу</h1>
 <section class="metrics new" aria-label="Лендинг с примером чата">

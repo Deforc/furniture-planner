@@ -201,10 +201,28 @@ if (!stats) {
     }
     setTimeout(()=>button.textContent='Скопировать',3000);
   };
-  refresh.onclick=schedule;
-  window.addEventListener('storage',e=>{if(e.key===prefix+'update')schedule()});
-  document.addEventListener('visibilitychange',schedule);
-  window.addEventListener('pageshow',e=>{if(e.persisted)schedule()});
-  setInterval(()=>{if(!loading && Date.now()-last>15000)schedule()},20000);
-  report();
+  // Keep the presentation separate from the live report, including on hash navigation.
+  const demo = location.hash === '#demo';
+  const checkView = () => {
+    if ((location.hash === '#demo') !== demo) location.reload();
+  };
+  window.addEventListener('hashchange', checkView);
+  window.addEventListener('pageshow', checkView);
+  if (demo) {
+    document.title = 'Демо · ' + document.title;
+    document.body.classList.add('demo');
+    const example = {visitors:47, more:29, finish:21, interest:14, requests:5};
+    for (const [key, value] of Object.entries(example)) set(key, value);
+    set('conversion', rate(example.interest, example.visitors));
+    stamp.textContent = 'Пример расчёта · Конверсия в заявку — ' +
+      rate(example.requests, example.visitors) + ' · Заполнили форму после открытия — ' +
+      rate(example.requests, example.interest);
+  } else {
+    refresh.onclick=schedule;
+    window.addEventListener('storage',e=>{if(e.key===prefix+'update')schedule()});
+    document.addEventListener('visibilitychange',schedule);
+    window.addEventListener('pageshow',e=>{if(e.persisted)schedule()});
+    setInterval(()=>{if(!loading && Date.now()-last>15000)schedule()},20000);
+    report();
+  }
 }
