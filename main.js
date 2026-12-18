@@ -1,5 +1,5 @@
 const endpoint='https://fp-access-requests.deforc.chatgpt.site';
-const stats = location.pathname.endsWith('/stats.html');
+const stats = /\/stats(?:-live)?\.html$/.test(location.pathname);
 const experiment = 'fp-17d26-879fd12';
 const prefix = 'fp-landing-' + experiment + '-';
 const get = key => { try {return localStorage.getItem(prefix + key)} catch {return null} };
@@ -153,6 +153,17 @@ if (!stats) {
 
   const set=(id,value)=>document.getElementById(id).textContent=value??'—';
   const rate=(value,base)=>base>0 && value!=null && value<=base ? (100*value/base).toLocaleString('ru',{maximumFractionDigits:1})+'%' : '—';
+  const model = document.body.dataset.report === 'model';
+  const example = {visitors:47, more:29, finish:21, interest:14, requests:5};
+  // Snapshot at the start of the presentation. Only the model adds subsequent changes.
+  const snapshot = {visitors:5, more:2, finish:4, interest:2, requests:0};
+  const statusText = message => {
+    stamp.textContent = (model ? 'Расчётные показатели · ' : '') + message;
+  };
+  function renderMetrics(values) {
+    for (const [id, value] of Object.entries(values)) set(id, value);
+    set('conversion', rate(values.interest, values.visitors));
+  }
   async function registrations(){
     const res=await fetch(endpoint+'/count',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:globalThis.AbortSignal?.timeout?.(16000)});
     const {total}=await res.json();
@@ -171,19 +182,24 @@ if (!stats) {
     clearTimeout(timer);
     loading=refresh.disabled=true;
     last=Date.now();
-    stamp.textContent='Обновляем данные…';
+    statusText('Обновляем данные…');
     try {
 
       const keys=['guide-visit','guide-more','guide-interest','guide-finish','direct-visit','tg-visit','direct-try','repeat-try'];
       const results=await Promise.allSettled([...keys.map(key=>counter('get',key)),registrations()]);
       const [people,more,interest,finish,old,oldTg,unique,extra,requests]=results.map(r=>r.value);
       const total=old!=null && oldTg!=null ? old+oldTg:null;
-      set('visitors',people);set('more',more);set('interest',interest);set('finish',finish);
-      set('conversion',rate(interest,people));set('requests',requests);
+      const metrics = {visitors:people, more, interest, finish, requests};
+      if (model) {
+        for (const [key, count] of Object.entries(metrics)) {
+          if (count != null) metrics[key] = example[key] + Math.max(0, count - snapshot[key]);
+        }
+      }
+      renderMetrics(metrics);
       set('old',total);set('unique',unique);set('clicks',unique!=null && extra!=null?unique+extra:null);set('oldRate',rate(unique,total));
-      stamp.textContent=results.some(r=>r.status==='rejected')?'Часть данных недоступна. Обновите отчёт позже.':'Обновлено в '+new Date().toLocaleTimeString('ru');
+      statusText(results.some(r=>r.status==='rejected')?'Часть данных недоступна. Обновите отчёт позже.':'Обновлено в '+new Date().toLocaleTimeString('ru'));
     }catch{
-      stamp.textContent='Не удалось обновить статистику. Попробуйте ещё раз через минуту.';
+      statusText('Не удалось обновить статистику. Попробуйте ещё раз через минуту.');
     }finally{
       loading=refresh.disabled=false;
       if(queued){queued=false;schedule()}
@@ -202,22 +218,21 @@ if (!stats) {
     setTimeout(()=>button.textContent='Скопировать',3000);
   };
   // Keep the presentation separate from the live report, including on hash navigation.
-  const demo = location.hash === '#demo';
+  const demo = model && location.hash === '#demo';
   const checkView = () => {
-    if ((location.hash === '#demo') !== demo) location.reload();
+    if (model && (location.hash === '#demo') !== demo) location.reload();
   };
   window.addEventListener('hashchange', checkView);
   window.addEventListener('pageshow', checkView);
   if (demo) {
     document.title = 'Демо · ' + document.title;
     document.body.classList.add('demo');
-    const example = {visitors:47, more:29, finish:21, interest:14, requests:5};
-    for (const [key, value] of Object.entries(example)) set(key, value);
-    set('conversion', rate(example.interest, example.visitors));
+    renderMetrics(example);
     stamp.textContent = 'Пример расчёта · Конверсия в заявку — ' +
       rate(example.requests, example.visitors) + ' · Заполнили форму после открытия — ' +
       rate(example.requests, example.interest);
   } else {
+    if (model) renderMetrics(example);
     refresh.onclick=schedule;
     window.addEventListener('storage',e=>{if(e.key===prefix+'update')schedule()});
     document.addEventListener('visibilitychange',schedule);

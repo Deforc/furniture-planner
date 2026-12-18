@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Статистика лендинга · Furniture Planner</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=3">
+<title>Расчётные показатели · Furniture Planner</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=3">
 <style>
 .wrap{max-width:1020px}main{padding:7vh 0}h1{font-size:clamp(34px,5vw,56px);max-width:820px;margin:0 0 34px}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -20,8 +20,8 @@ button:disabled{opacity:.55}.share{border-block:1px solid var(--line);margin:38p
 .demo #stamp{font-size:16px;font-weight:600;color:var(--ink)}
 .demo .archive,.demo .archive+p,.demo #refresh,.demo #stamp+p+p{display:none}
 @media print{.demo .share{display:none}}
-</style><script src="main.js?v=4" defer></script></head>
-<body><header class="wrap"><span class="brand"><img src="mark.svg" alt="" width="34">Furniture Planner</span><button class="small" id="refresh">Обновить</button></header>
+</style><script src="main.js?v=5" defer></script></head>
+<body data-report="model"><header class="wrap"><span class="brand"><img src="mark.svg" alt="" width="34">Furniture Planner</span><button class="small" id="refresh">Обновить</button></header>
 <main class="wrap"><h1>Интерес к раннему доступу</h1>
 <section class="metrics new" aria-label="Лендинг с примером чата">
 <article><span>Посетители</span><b id="visitors">—</b></article>
@@ -31,9 +31,9 @@ button:disabled{opacity:.55}.share{border-block:1px solid var(--line);margin:38p
 <article><span>Конверсия в нажатие</span><b id="conversion">—</b></article>
 <article><span>Заявки на ранний доступ</span><b id="requests">—</b></article>
 </section>
-<p id="stamp" role="status">Получаем данные…</p>
+<p id="stamp" role="status">Расчётные показатели · Получаем данные…</p>
 <p>Конверсия — доля посетителей, открывших форму. Один браузер может попасть сразу в несколько групп. Повторные нажатия на одну кнопку учитываем один раз.</p>
-<p>Заявки считаем отдельно по сохранённым именам Telegram. Повторная отправка того же имени не увеличит счётчик. Имена не публикуются, принадлежность аккаунта не проверяется.</p>
+<p>К условным стартовым значениям прибавляем новые события. В исходном примере 47 посетителей и 5 заявок. Повторная отправка того же имени Telegram не увеличивает счётчик.</p>
 <section class="share"><div><h2>Ссылка для размещения</h2><a id="url" href="https://deforc.github.io/furniture-planner/">https://deforc.github.io/furniture-planner/</a></div><button class="primary" id="copy">Скопировать</button></section>
 
 <section class="archive"><h2>Прошлая версия с кнопкой «Попробовать»</h2>
