@@ -1,3 +1,4 @@
+const endpoint='https://fp-access-requests.deforc.chatgpt.site';
 const stats = location.pathname.endsWith('/stats.html');
 const experiment = 'fp-17d26-879fd12';
 const prefix = 'fp-landing-' + experiment + '-';
@@ -19,8 +20,8 @@ if (!stats) {
   const production = location.hostname === 'deforc.github.io';
   const allowed = () => production && get('off') !== '1';
   const active = new Map(), confirmed = new Set();
-  const firstClick = 'click-confirmed-v2';
-  // Keep old visit markers. The old "try" marker was written before server acknowledgement.
+
+  const events=['guide-visit','guide-more','guide-interest','guide-finish'];
   const counted = key => confirmed.has(key) || get(key) === '1';
   const notifyReport = () => put('update',String(Date.now()));
   function recordOnce(key, metric) {
@@ -43,25 +44,80 @@ if (!stats) {
   }
   function visit(){
     if (document.visibilityState !== 'visible' || !allowed()) return;
-    recordOnce('visit','direct-visit');
-    if(get(firstClick)==='pending') recordOnce(firstClick,'direct-try');
-  }
-  function click(){
-    if(!allowed()) return;
-    recordOnce('visit','direct-visit');
-    if(counted(firstClick) || active.has(firstClick)){
-      counter('hit','repeat-try').then(notifyReport).catch(()=>console.warn('Счётчик не подтвердил повтор'));
-    } else recordOnce(firstClick,'direct-try');
+
+    recordOnce(events[0],events[0]);
+    for(const key of events.slice(1))if(get(key)==='pending')recordOnce(key,key);
   }
   visit();
   document.addEventListener('visibilitychange',visit);
   window.addEventListener('online',visit);
   window.addEventListener('pageshow',visit);
-  const soon = document.getElementById('soon');
-  document.querySelectorAll('[data-try]').forEach(button => button.addEventListener('click',()=>{
-    soon.showModal();
-    click();
-  }));
+  const el=id=>document.getElementById(id);
+  const more=el('more'), join=el('join'), form=el('signup');
+  const error=el('error'), handle=el('handle');
+  const show=(event,dialog)=>{
+    dialog.showModal();
+    visit();
+    recordOnce(event,event);
+  }
+  document.querySelectorAll('[data-join]').forEach(button=>button.onclick=()=>{
+    show('guide-interest',join);
+    if(!form.hidden)handle.focus();
+  });
+  document.querySelectorAll('[data-more]').forEach(button=>button.onclick=()=>show('guide-more',more));
+  more.querySelectorAll('a').forEach(a=>a.onclick=()=>more.close());
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    const button=form.querySelector('button');
+    if(button.disabled)return;
+    const telegram=handle.value.trim().replace(/^@/,'');
+    if(!/^[a-z][a-z0-9_]{3,30}[a-z0-9]$/i.test(telegram)){
+      error.textContent='Укажите имя пользователя из профиля Telegram, например @my_name. Телефон не нужен.';
+      handle.focus();
+      return;
+    }
+    error.textContent='';
+    button.disabled=handle.disabled=el('consent').disabled=true;
+    button.textContent='Отправляем…';
+    try{
+      const res=await fetch(endpoint+'/join',{
+        method:'POST',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',
+        headers:{'Content-Type':'text/plain;charset=UTF-8'},
+        body:JSON.stringify({telegram,consent:el('consent').checked,website:el('website').value}),
+        signal:globalThis.AbortSignal?.timeout?.(18000)
+      });
+      if(!res.ok||(await res.json()).ok!==true)throw new Error();
+      form.reset();
+      form.hidden=true;
+      el('join-title').textContent='Заявка принята';
+      el('success').hidden=false;
+      join.querySelector('.close').focus();
+      if(allowed())notifyReport();
+    }catch{
+      error.textContent='Не удалось подтвердить запись. Проверьте соединение и попробуйте ещё раз. Повторная заявка с тем же именем не создаст дубликат.';
+    }finally{
+      button.disabled=handle.disabled=el('consent').disabled=false;
+      button.textContent='Записаться бесплатно';
+    }
+  };
+  handle.oninput=()=>error.textContent='';
+  const tabs=[...document.querySelectorAll('[data-step]')];
+  const back=el('back'), next=el('next');
+  let activeStep=0;
+  function step(index){
+    activeStep=index;
+    tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===index)));
+    for(const group of ['[data-chat]','[data-shot]']){
+      document.querySelectorAll(group).forEach((item,i)=>item.hidden=i!==index);
+    }
+    back.disabled=index===0;
+    next.textContent=['Проверить разметку →','Расставить мебель →','Итог у окна →','Посмотреть смету ↓'][index];
+    if(index===3)recordOnce('guide-finish','guide-finish');
+    if(el('example').querySelector('.tabs').getBoundingClientRect().top<0)el('example').querySelector('.tabs').scrollIntoView();
+  }
+  tabs.forEach((tab,i)=>tab.onclick=()=>step(i));
+  back.onclick=()=>step(Math.max(activeStep-1,0));
+  next.onclick=()=>activeStep<3?step(activeStep+1):el('cost').scrollIntoView();
   document.querySelectorAll('dialog').forEach(dialog=>{
     dialog.querySelector('.close').onclick=()=>dialog.close();
     dialog.addEventListener('click',e=>{
@@ -70,10 +126,9 @@ if (!stats) {
       if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
     });
   });
-  soon.querySelector('a').onclick=()=>soon.close();
   const notice = document.getElementById('notice');
   const opt = document.getElementById('opt');
-  document.getElementById('privacy-copy').textContent='Мы считаем посетителей и нажатия «Попробовать». Отметки в браузере помогают отличить первое нажатие от повторных. Сервис Abacus получает запрос с типом события и видит сетевой адрес. Суммарные показатели открыты. Отключение остановит дальнейший подсчёт в этом браузере.';
+  document.getElementById('privacy-copy').textContent='Считаем посещения, открытия подробностей и формы, просмотры итога примера. Отметки в браузере помогают отличить повторные действия. Заявки хранятся отдельно, в статистику попадает только их число. Сервис Abacus получает запрос с типом события и видит сетевой адрес. Суммарные показатели открыты. Отключение остановит дальнейший подсчёт в этом браузере.';
   document.getElementById('privacy').onclick=()=>{
     opt.textContent=get('off')==='1'?'Включить статистику':'Отключить статистику';
     notice.showModal();
@@ -81,7 +136,7 @@ if (!stats) {
   opt.onclick=()=>{
     const disabled=get('off')!=='1';
     put('off',disabled?'1':'0');
-    if(disabled && get(firstClick)==='pending') put(firstClick,'');
+    if(disabled)for(const key of events)if(get(key)==='pending')put(key,'');
     if(!disabled)visit();
     notice.close();
   };
@@ -95,7 +150,15 @@ if (!stats) {
 } else {
   const stamp=document.getElementById('stamp');
   const refresh=document.getElementById('refresh');
-  const fields=['visitors','clicked','clicks','conversion'].map(id=>document.getElementById(id));
+
+  const set=(id,value)=>document.getElementById(id).textContent=value??'—';
+  const rate=(value,base)=>base>0 && value!=null && value<=base ? (100*value/base).toLocaleString('ru',{maximumFractionDigits:1})+'%' : '—';
+  async function registrations(){
+    const res=await fetch(endpoint+'/count',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:globalThis.AbortSignal?.timeout?.(16000)});
+    const {total}=await res.json();
+    if(!res.ok||!Number.isSafeInteger(total)||total<0)throw new Error();
+    return total;
+  }
   let loading=false, queued=false, last=0, timer;
   function schedule(){
     if(document.visibilityState!=='visible')return;
@@ -110,14 +173,15 @@ if (!stats) {
     last=Date.now();
     stamp.textContent='Обновляем данные…';
     try {
-      // The first launch already had visits on two counters. Only direct-visit receives new visits.
-      const [current, historical, unique, extra]=await Promise.all(
-        ['direct-visit','tg-visit','direct-try','repeat-try'].map(key=>counter('get',key))
-      );
-      const total=current+historical;
-      const rate=total>0 && unique<=total ? (100*unique/total).toLocaleString('ru',{maximumFractionDigits:1})+'%' : '—';
-      [total,unique,unique+extra,rate].forEach((value,i)=>fields[i].textContent=value);
-      stamp.textContent='Обновлено в '+new Date().toLocaleTimeString('ru');
+
+      const keys=['guide-visit','guide-more','guide-interest','guide-finish','direct-visit','tg-visit','direct-try','repeat-try'];
+      const results=await Promise.allSettled([...keys.map(key=>counter('get',key)),registrations()]);
+      const [people,more,interest,finish,old,oldTg,unique,extra,requests]=results.map(r=>r.value);
+      const total=old!=null && oldTg!=null ? old+oldTg:null;
+      set('visitors',people);set('more',more);set('interest',interest);set('finish',finish);
+      set('conversion',rate(interest,people));set('requests',requests);
+      set('old',total);set('unique',unique);set('clicks',unique!=null && extra!=null?unique+extra:null);set('oldRate',rate(unique,total));
+      stamp.textContent=results.some(r=>r.status==='rejected')?'Часть данных недоступна. Обновите отчёт позже.':'Обновлено в '+new Date().toLocaleTimeString('ru');
     }catch{
       stamp.textContent='Не удалось обновить статистику. Попробуйте ещё раз через минуту.';
     }finally{

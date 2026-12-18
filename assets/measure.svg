@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 380">
+<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#c3d6c3" fill="none"/></pattern></defs>
+<rect x="60" y="40" width="420" height="300" fill="#e1efe2"/><rect x="60" y="40" width="420" height="300" fill="url(#grid)"/>
+<path d="M398 340H60V40H180M360 40H480V340H478" stroke="#173633" stroke-width="9" fill="none"/>
+<path d="M180 36H360M180 44H360M270 36v8M398 340a80 80 0 0 1 80-80v80" stroke="#41897d" stroke-width="2" fill="none"/>
+<g fill="#c6f557" stroke="#173633" stroke-width="2"><circle cx="60" cy="40" r="7"/><circle cx="480" cy="40" r="7"/><circle cx="60" cy="340" r="7"/><circle cx="480" cy="340" r="7"/></g>
+<g text-anchor="middle" fill="#163632" font-family="Arial,sans-serif" font-size="19">
+<text x="270" y="26">4,2 м</text><text transform="translate(40 190) rotate(-90)">3 м</text><text x="270" y="72">Окно 1,8 м</text>
+<text x="270" y="201" font-size="32" font-weight="bold">12,6 м²</text><text x="435" y="368">Вход 80 см</text>
+</g></svg>

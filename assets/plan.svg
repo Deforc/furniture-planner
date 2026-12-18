@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 350">
+ <defs>
+  <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><path d="M17 0H0V17" stroke="#babcb5" fill="none" stroke-width=".6"/></pattern>
+  <pattern id="brick" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#535956" stroke-width="2"/></pattern>
+ </defs>
+ <rect width="530" height="350" fill="#faf8ef"/><rect width="530" height="350" fill="url(#grid)"/>
+ <g transform="rotate(-1 265 175)" stroke="#343a36" fill="none">
+  <path d="M0 60H66M0 219H66M0 299H66M66 0V360M66 49H163M310 49H419V350M66 301H338M404 301H419M419 49H530M419 199H530M419 301H530" stroke-width="10"/>
+  <path d="M66 47H419V301H66Z M163 52H310M163 45H310M236 45V52M338 301a66 66 0 0 1 66-66v66"/>
+  <path d="M71 55H414V296H71Z M66 60H0M66 219H0M419 199H530M419 301H530"/>
+  <path d="M0 61H66M66 1V360M66 49H163M310 49H419V350M66 301H338M404 301H419M419 49H530M419 199H530" stroke="url(#brick)" stroke-width="8"/>
+  <path d="M71 14V40M414 14V40M71 30H217M269 30H414M66 35l10-10M409 35l10-10M425 54h32M425 296h32M444 54v91M444 204v92M439 59l10-10M439 301l10-10M213 171h55"/>
+  <g font-family="Georgia,serif" font-size="21" stroke="none" fill="#282d29" text-anchor="middle">
+   <text x="243" y="35">4,20</text><text x="451" y="175" transform="rotate(-90 451 175)">3,00</text>
+   <text x="241" y="164">2</text><text x="241" y="195">12,6</text><text x="12" y="144">4,3</text><text x="504" y="260">3,1</text>
+  </g>
+ </g>
+</svg>
